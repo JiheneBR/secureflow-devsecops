@@ -4,6 +4,13 @@ from flask import Flask, jsonify
 app = Flask(__name__)
 
 
+@app.after_request
+def set_security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+    return response
+
+
 @app.route("/", methods=["GET"])
 def home():
     return jsonify({
@@ -29,4 +36,4 @@ def info():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    app.run(host="127.0.0.1", port=5000)
